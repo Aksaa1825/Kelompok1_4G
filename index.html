@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="3BeradikStore – Layanan top up game instan, aman, dan terpercaya 24/7. Tersedia Mobile Legends, PUBG, Valorant, Genshin, Free Fire, dan lainnya." />
+  <title>3BeradikStore – Top Up Game Instan &amp; Terpercaya</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==========================================
+       TOAST NOTIFICATION CONTAINER
+       ========================================== -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ==========================================
+       NAVBAR
+       ========================================== -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+
+        <!-- Logo -->
+        <div class="logo-wrap" id="logo-btn" role="button" aria-label="Ke Halaman Utama" tabindex="0">
+          <div class="logo-icon">3B</div>
+          <div>
+            <p class="logo-text">3BeradikStore</p>
+            <p class="logo-sub">INSTANT REFILL</p>
+          </div>
+        </div>
+
+        <!-- Desktop Nav Links -->
+        <div class="nav-links">
+          <button class="nav-btn active" data-page="home">Home</button>
+          <button class="nav-btn" data-page="leaderboard">Leaderboard</button>
+          <button class="nav-btn" data-page="track">Lacak Pesanan</button>
+          <button class="nav-btn" data-page="user">Dashboard User</button>
+          <button class="nav-btn" data-page="admin">Dashboard Admin</button>
+        </div>
+
+        <!-- Nav Actions -->
+        <div class="nav-actions">
+          <button class="btn-track-nav" id="btn-track-nav">🔍 Lacak Invoice</button>
+          <button class="btn-login" id="btn-login">Masuk</button>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Sub Navigation -->
+  <div id="mobile-nav" role="navigation" aria-label="Navigasi Mobile">
+    <button class="mobile-nav-btn active" data-page="home">Beranda</button>
+    <button class="mobile-nav-btn" data-page="leaderboard">Leaderboard</button>
+    <button class="mobile-nav-btn" data-page="track">Lacak Pesanan</button>
+    <button class="mobile-nav-btn" data-page="user">Dashboard User</button>
+    <button class="mobile-nav-btn" data-page="admin">Dashboard Admin</button>
+  </div>
+
+  <!-- ==========================================
+       MAIN CONTENT
+       ========================================== -->
+  <main id="main-content">
+
+    <!-- ==========================================
+         PAGE: HOME
+         ========================================== -->
+    <section id="page-home" class="page active">
+
+      <!-- Hero Section -->
+      <div class="hero">
+        <div class="hero-overlay"></div>
+        <img
+          class="hero-img"
+          src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1600&auto=format&fit=crop&q=80"
+          alt="Gaming Banner 3BeradikStore"
+        />
+        <div class="hero-body">
+          <span class="hero-badge animate-pulse">⚡ PROSES INSTAN 10 DETIK OTOMATIS</span>
+          <h1 class="hero-title">
+            Top Up Game Instan <br />
+            <span class="gradient-text">Aman &amp; Terpercaya</span>
+          </h1>
+          <p class="hero-desc">
+            Layanan pengisian mata uang game terfavorit 24/7 otomatis. Murah, aman, resmi, tanpa perlu login akun game!
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="btn-topup-now">Top Up Sekarang</button>
+            <button class="btn-secondary" id="btn-promo-hero">Lihat Promo Spesial</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Promo Section -->
+      <div style="margin-bottom:3rem;">
+        <h2 class="section-title">🏷️ Promo &amp; Flash Sale Sedang Berlangsung</h2>
+        <div class="promo-grid" id="promos-container"></div>
+      </div>
+
+      <!-- Games Section -->
+      <div id="games-section" style="margin-bottom:4rem;">
+        <div class="games-header">
+          <div>
+            <h2>🔥 Pilih Game Terfavorit Anda</h2>
+            <p>Temukan game Anda dan nikmati pengiriman otomatis secepat kilat</p>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="search-input"
+              class="search-input"
+              placeholder="Cari game favorit..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="cat-tabs">
+          <button class="cat-tab active" data-cat="Semua">Semua Game</button>
+          <button class="cat-tab" data-cat="Mobile">Mobile Game</button>
+          <button class="cat-tab" data-cat="PC">PC Game</button>
+          <button class="cat-tab" data-cat="Voucher">Voucher Game</button>
+        </div>
+
+        <!-- Games Grid -->
+        <div class="games-grid" id="games-grid"></div>
+      </div>
+
+      <!-- Why Us Section -->
+      <div class="why-us">
+        <div class="why-us-header">
+          <p class="why-us-label">FITUR UNGGULAN KAMI</p>
+          <h2 class="why-us-title">Mengapa Harus 3BeradikStore?</h2>
+          <p class="why-us-desc">Kami menghadirkan pengalaman pengisian game terbaik tanpa ribet</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card sky">
+            <div class="feature-icon sky">⚡</div>
+            <h3>Proses Instan Otomatis</h3>
+            <p>Sistem terotomatisasi penuh terintegrasi dengan digiflazz provider sehingga diamonds terkirim instan dalam hitungan detik setelah bayar.</p>
+          </div>
+          <div class="feature-card purple">
+            <div class="feature-icon purple">🛡️</div>
+            <h3>Sangat Aman &amp; Legal</h3>
+            <p>Garansi refund dan keamanan akun 100% legal. Transaksi resmi hanya menggunakan info User ID game Anda tanpa perlu password.</p>
+          </div>
+          <div class="feature-card emerald">
+            <div class="feature-icon emerald">💳</div>
+            <h3>Metode Pembayaran Melimpah</h3>
+            <p>Dukung QRIS (GoPay, OVO, DANA), Virtual Account (BCA, Mandiri, BRI), hingga jaringan toko ritel Alfamart dengan verifikasi otomatis.</p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div>
+            <p class="stat-num">1.000.000+</p>
+            <p class="stat-label">Transaksi Berhasil</p>
+          </div>
+          <div>
+            <p class="stat-num">500.000+</p>
+            <p class="stat-label">Member Terdaftar</p>
+          </div>
+          <div>
+            <p class="stat-num">99.9%</p>
+            <p class="stat-label">Tingkat Keberhasilan</p>
+          </div>
+          <div>
+            <p class="stat-num">24/7</p>
+            <p class="stat-label">Customer Service</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div style="margin-bottom:4rem;">
+        <h2 class="section-title">💬 Kata Gamer Tentang Kami</h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Gila cepet banget top up diamond di 3BeradikStore! Ga sampe 10 detik setelah bayar pake QRIS, diamond langsung masuk ke Mobile Legends saya. Recomended pol!"</p>
+            <span>- Rian, Pro Gamer MLBB</span>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Awalnya ragu beli Welkin Moon Genshin di luar game, ternyata di sini harganya jauh lebih murah dan prosesnya super aman. Mantap!"</p>
+            <span>- Amanda, Traveler Genshin</span>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Pembayarannya lengkap, ga usah pusing transfer antar bank lagi. Cukup scan QRIS doang beres. Next mau top up robux buat adek."</p>
+            <span>- Budi Santoso</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="faq-section">
+        <h2 class="section-title">❓ Pertanyaan Sering Diajukan (FAQ)</h2>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         PAGE: GAME DETAIL / CHECKOUT
+         ========================================== -->
+    <section id="page-detail" class="page">
+
+      <!-- Banner Header -->
+      <div class="detail-banner">
+        <img id="detail-banner-img" src="" alt="" />
+        <div class="detail-banner-overlay"></div>
+        <div class="detail-banner-body">
+          <div class="detail-game-icon" id="detail-game-icon">🎮</div>
+          <div>
+            <h1 class="detail-game-name" id="detail-game-name">Game Top Up</h1>
+            <p class="detail-game-sub">Pintu gerbang teraman menuju keunggulan di dalam game Anda</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkout Form -->
+      <form id="checkout-form" class="checkout-form" novalidate>
+
+        <!-- Left Column -->
+        <div class="form-left">
+
+          <!-- STEP 1: Game Account ID -->
+          <div class="step-box">
+            <div class="step-header">
+              <span class="step-num">1</span>
+              <h2>Masukkan Data Akun Game</h2>
+            </div>
+            <p class="step-hint">Format input berbeda per game. Pastikan ID dan Server benar, kami tidak dapat membatalkan transaksi yang sudah terkirim.</p>
+            <div class="input-grid-2">
+              <div>
+                <label class="input-label" for="userId-input">Player ID / User ID</label>
+                <input
+                  type="text"
+                  id="userId-input"
+                  class="form-input"
+                  placeholder="User ID"
+                  autocomplete="off"
+                />
+              </div>
+              <div id="zone-id-group" style="display:none;">
+                <label class="input-label" for="zoneId-input">Zone ID / Server</label>
+                <input
+                  type="text"
+                  id="zoneId-input"
+                  class="form-input"
+                  placeholder="Zone ID"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: Select Item -->
+          <div class="step-box">
+            <div class="step-header">
+              <span class="step-num">2</span>
+              <h2>Pilih Nominal Pembelian</h2>
+            </div>
+            <p class="step-hint">Pilih denominasi mata uang game yang Anda inginkan</p>
+            <div class="items-grid" id="items-grid"></div>
+          </div>
+
+          <!-- STEP 3: Payment Method -->
+          <div class="step-box">
+            <div class="step-header">
+              <span class="step-num">3</span>
+              <h2>Pilih Metode Pembayaran</h2>
+            </div>
+            <p class="step-hint">Nikmati berbagai kemudahan saluran pembayaran digital otomatis terpercaya kami</p>
+            <div class="payments-grid" id="payments-grid"></div>
+          </div>
+
+          <!-- STEP 4: Contact & Voucher -->
+          <div class="step-box">
+            <div class="step-header">
+              <span class="step-num">4</span>
+              <h2>Informasi Kontak &amp; Voucher Promo</h2>
+            </div>
+            <p class="step-hint">Masukkan email/nomor ponsel Anda untuk menerima invoice resmi, serta kode voucher jika ada.</p>
+            <div class="input-grid-2" style="margin-bottom:1.25rem;">
+              <div>
+                <label class="input-label" for="email-input">Email Penerima</label>
+                <input type="email" id="email-input" class="form-input" placeholder="nama@email.com" />
+              </div>
+              <div>
+                <label class="input-label" for="phone-input">No. HP / WhatsApp</label>
+                <input type="tel" id="phone-input" class="form-input" placeholder="08xxxxxxxxxx" />
+              </div>
+            </div>
+            <div style="padding-top:1rem;border-top:1px solid var(--slate-800);">
+              <label class="input-label" for="voucher-input">Gunakan Voucher Diskon</label>
+              <div class="voucher-row">
+                <input
+                  type="text"
+                  id="voucher-input"
+                  class="form-input voucher-input"
+                  placeholder="Contoh: WEEKENDSERU"
+                />
+                <button type="button" id="btn-apply-voucher" class="btn-use-voucher">Gunakan</button>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /form-left -->
+
+        <!-- Right Column: Order Summary -->
+        <div>
+          <div class="order-summary">
+            <h3>Ringkasan Pesanan</h3>
+            <div class="summary-row"><span>Game Terpilih</span><span id="summary-game">-</span></div>
+            <div class="summary-row"><span>Nominal Item</span><span id="summary-item">-</span></div>
+            <div class="summary-row"><span>ID Akun</span><span id="summary-id">-</span></div>
+            <div class="summary-row"><span>Pembayaran</span><span id="summary-payment">-</span></div>
+
+            <hr class="summary-divider" />
+
+            <div class="summary-fee-row"><span>Harga Item</span><span id="summary-price">Rp 0</span></div>
+            <div class="summary-fee-row"><span>Biaya Transaksi (Fee)</span><span id="summary-fee">Rp 0</span></div>
+            <div class="summary-discount-row" id="summary-discount-row" style="display:none;">
+              <span>Diskon Voucher</span><span id="summary-discount">- Rp 0</span>
+            </div>
+
+            <div class="summary-total-row">
+              <span class="summary-total-label">Total Bayar</span>
+              <span class="summary-total-amount" id="summary-total">Rp 0</span>
+            </div>
+
+            <button type="submit" class="btn-checkout">🚀 Bayar Sekarang</button>
+
+            <p class="checkout-tos">
+              Dengan mengeklik tombol di atas, Anda menyetujui Ketentuan Layanan, Kebijakan Privasi, dan mengonfirmasi bahwa seluruh info yang Anda masukkan sudah benar.
+            </p>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- ==========================================
+         PAGE: ORDER TRACKING
+         ========================================== -->
+    <section id="page-track" class="page">
+      <div style="max-width:42rem;margin:0 auto;">
+
+        <!-- Search Box -->
+        <div class="track-search-box">
+          <span class="big-icon">🔍</span>
+          <h1>Lacak Pesanan Top Up</h1>
+          <p>Masukkan No Invoice untuk melacak status transaksi dan pengiriman diamonds Anda secara real-time.</p>
+
+          <form id="track-form" class="track-form">
+            <input
+              type="text"
+              id="track-id-input"
+              class="form-input track-input"
+              placeholder="Contoh: 3B-987216"
+              required
+            />
+            <button type="submit" class="btn-track">Cari Pesanan</button>
+          </form>
+
+          <div class="track-hint">
+            💡 <span class="underline" id="demo-invoice-btn">Klik di sini</span> untuk memuat No Invoice demo terverifikasi.
+          </div>
+        </div>
+
+        <!-- Track Result -->
+        <div class="track-result" id="track-result" style="display:none;">
+          <div class="track-result-header">
+            <div>
+              <p class="track-invoice-label">NOMOR INVOICE</p>
+              <h2 class="track-invoice-id" id="track-invoice-id-text"></h2>
+            </div>
+            <div class="status-badge" id="track-status-badge">✓ SELESAI</div>
+          </div>
+
+          <!-- Stepper -->
+          <div class="stepper" style="margin-bottom:1.5rem;">
+            <div class="stepper-line"></div>
+            <div class="stepper-steps">
+              <div class="stepper-step">
+                <div class="stepper-dot">✓</div>
+                <span class="stepper-label">Pemesanan</span>
+              </div>
+              <div class="stepper-step">
+                <div class="stepper-dot">✓</div>
+                <span class="stepper-label">Pembayaran</span>
+              </div>
+              <div class="stepper-step">
+                <div class="stepper-dot">✓</div>
+                <span class="stepper-label">Verifikasi API</span>
+              </div>
+              <div class="stepper-step">
+                <div class="stepper-dot" id="stepper-last">✓</div>
+                <span class="stepper-label">Sukses Kirim</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detail Table -->
+          <div class="detail-table">
+            <div class="detail-row"><span>Nama Game</span><span id="track-game-name"></span></div>
+            <div class="detail-row"><span>Item Produk</span><span id="track-item-name"></span></div>
+            <div class="detail-row"><span>Target ID Akun</span><span id="track-uid" style="font-family:monospace;"></span></div>
+            <div class="detail-row"><span>Metode Bayar</span><span id="track-payment"></span></div>
+            <div class="detail-row"><span>Jumlah Bayar</span><span id="track-amount" style="color:var(--cyan);font-weight:900;"></span></div>
+            <div class="detail-row"><span>Waktu Pembayaran</span><span id="track-timestamp" style="font-family:monospace;font-size:0.75rem;"></span></div>
+          </div>
+
+          <!-- API Logs -->
+          <div class="api-logs">
+            <p class="api-log-title">🌐 Logs Transaksi API Digiflazz</p>
+            <p class="api-log-line" id="api-log-1"></p>
+            <p class="api-log-line" id="api-log-2"></p>
+            <p class="api-log-line success" id="api-log-3"></p>
+          </div>
+        </div>
+
+        <!-- Not Found -->
+        <div class="track-not-found" id="track-not-found" style="display:none;">
+          ⚠️ No Invoice tidak ditemukan. Mohon pastikan kembali kode invoice yang dimasukkan valid.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE: LEADERBOARD
+         ========================================== -->
+    <section id="page-leaderboard" class="page">
+      <div class="leaderboard-header">
+        <span class="big-icon">🏆</span>
+        <h1>Top Up Leaderboard</h1>
+        <p>Gamer top-up kontributor tertinggi bulan ini. Apakah Anda salah satunya?</p>
+      </div>
+      <div class="leaderboard-box">
+        <div class="leaderboard-list" id="leaderboard-list"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE: USER DASHBOARD
+         ========================================== -->
+    <section id="page-user" class="page">
+      <div class="user-grid">
+
+        <!-- Sidebar -->
+        <aside class="user-sidebar">
+          <div class="user-avatar-wrap">
+            <div class="user-avatar">JD</div>
+            <p class="user-name">John Doe Demo</p>
+            <p class="user-join">Mulai bergabung: Juli 2026</p>
+          </div>
+          <nav class="sidebar-nav">
+            <button class="sidebar-nav-btn active">👤 Akun Profil</button>
+            <button class="sidebar-nav-btn" id="btn-user-track">🧾 Riwayat Pemesanan</button>
+            <button class="sidebar-nav-btn">🔗 Referral Code</button>
+            <button class="sidebar-nav-btn danger" id="btn-user-logout">🚪 Logout</button>
+          </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="user-main">
+
+          <!-- Stat Cards -->
+          <div class="user-stats-grid">
+            <div class="user-stat-card">
+              <p class="user-stat-label">LOYALTY REWARDS</p>
+              <p class="user-stat-val sky" id="user-loyalty-pts">420 Pts</p>
+              <p class="user-stat-desc">Gunakan untuk memutar roda keberuntungan!</p>
+            </div>
+            <div class="user-stat-card">
+              <p class="user-stat-label">TOTAL TRANSAKSI</p>
+              <p class="user-stat-val green">Rp 235.000</p>
+              <p class="user-stat-desc">Total belanjaan top up Anda sejauh ini.</p>
+            </div>
+            <div class="user-stat-card">
+              <p class="user-stat-label">REFERRAL INVITED</p>
+              <p class="user-stat-val purple" id="user-referral-count">12 Orang</p>
+              <p class="user-stat-desc">Undang teman untuk kumpulkan poin.</p>
+            </div>
+          </div>
+
+          <!-- Spin Wheel -->
+          <div class="spin-box">
+            <span class="spin-label">LOYALTY GAME</span>
+            <div class="spin-inner">
+              <h3>Spin &amp; Win: Loyalty Lucky Draw!</h3>
+              <p>Gunakan 50 Loyalty Points Anda untuk sekali memutar roda keberuntungan berhadiah Diamond gratis!</p>
+
+              <div class="spin-visual">
+                <div class="spin-wheel" id="spin-wheel">🎁</div>
+                <div class="spin-result" id="wheel-result" style="display:none;">
+                  <span id="wheel-result-text"></span>
+                </div>
+                <button class="btn-spin" id="spin-btn">PUTAR RODA (50 Pts)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Referral -->
+          <div class="referral-box">
+            <h3>Program Referral 3BeradikStore</h3>
+            <p>Bagikan kode referral Anda ke media sosial atau teman. Dapatkan komisi poin loyalty gratis ketika mereka mendaftar dan berhasil berbelanja top up perdana!</p>
+            <div class="referral-row">
+              <input type="text" id="referral-input" class="form-input referral-input" readonly value="3B-SULTAN99" />
+              <button class="btn-referral-copy" id="btn-copy-referral">Salin Link</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE: ADMIN DASHBOARD
+         ========================================== -->
+    <section id="page-admin" class="page">
+      <div class="admin-page">
+
+        <div class="admin-header">
+          <h1>Admin Command Dashboard</h1>
+          <p>Pantau transaksi, omzet, log API, dan status penanganan pesanan secara langsung.</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="admin-stats-grid">
+          <div class="admin-stat">
+            <p class="admin-stat-label">PENDAPATAN HARI INI</p>
+            <p class="admin-stat-val green">Rp 14.500.000</p>
+            <p class="admin-stat-sub">Target bulanan: 65%</p>
+          </div>
+          <div class="admin-stat">
+            <p class="admin-stat-label">TRANSAKSI SUKSES</p>
+            <p class="admin-stat-val sky">421 Transaksi</p>
+            <p class="admin-stat-sub">Rasio gagal: 0.2%</p>
+          </div>
+          <div class="admin-stat">
+            <p class="admin-stat-label">STATUS API DIGIFLAZZ</p>
+            <p class="admin-stat-val emerald">NORMAL</p>
+            <p class="admin-stat-sub">Ping latency: 12ms</p>
+          </div>
+          <div class="admin-stat">
+            <p class="admin-stat-label">PENDAFTAR BARU</p>
+            <p class="admin-stat-val purple">+89 Member</p>
+            <p class="admin-stat-sub">Rasio retensi: 82%</p>
+          </div>
+        </div>
+
+        <!-- Live Feed & Gateway -->
+        <div class="admin-content-grid">
+
+          <!-- Transaction List -->
+          <div class="admin-tx-box">
+            <div class="admin-box-title">
+              <span>Feed Transaksi Real-time</span>
+              <span class="live-badge animate-pulse">LIVE FEED</span>
+            </div>
+            <div class="tx-list" id="admin-tx-list"></div>
+          </div>
+
+          <!-- Gateway Status -->
+          <div class="admin-gateway-box">
+            <div class="admin-box-title">Status Gateway &amp; Webhook</div>
+            <div class="gw-list">
+              <div class="gw-item">
+                <div class="gw-header">
+                  <span>Webhook Duitku Gateway</span>
+                  <span class="gw-status ok">● OK</span>
+                </div>
+                <p class="gw-sub">Menerima notifikasi IPN callback pembayaran sukses instan.</p>
+              </div>
+              <div class="gw-item">
+                <div class="gw-header">
+                  <span>Koneksi Digiflazz API</span>
+                  <span class="gw-status ok">● TERHUBUNG</span>
+                </div>
+                <p class="gw-sub">Saldo digiflazz saat ini: Rp 12.450.000</p>
+              </div>
+              <div class="gw-item">
+                <div class="gw-header">
+                  <span>Koneksi VIP Reseller API</span>
+                  <span class="gw-status warn">▲ LOW BALANCE</span>
+                </div>
+                <p class="gw-sub">Harap lakukan top up saldo VIP Reseller sesegera mungkin.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main><!-- /main-content -->
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="logo-wrap" style="margin-bottom:0;">
+            <div class="logo-icon" style="width:2.5rem;height:2.5rem;font-size:1rem;">3B</div>
+            <span class="logo-text" style="font-size:1.25rem;">3BeradikStore</span>
+          </div>
+          <p>3BeradikStore adalah penyedia layanan pengisian (top-up) mata uang virtual game, voucher, dan membership terlengkap di Indonesia. Transaksi otomatis 24 jam dengan sistem pembayaran instan.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Navigasi Cepat</h4>
+          <ul>
+            <li><button id="footer-btn-home">Semua Game</button></li>
+            <li><button id="footer-btn-leaderboard">Leaderboard Bulanan</button></li>
+            <li><button id="footer-btn-track">Lacak Pesanan Anda</button></li>
+            <li><button id="footer-btn-promo">Daftar Kode Promo</button></li>
+          </ul>
+        </div>
+
+        <!-- Legal -->
+        <div class="footer-col">
+          <h4>Kebijakan &amp; Legalitas</h4>
+          <ul>
+            <li><a href="#" id="footer-btn-tos">Ketentuan Layanan</a></li>
+            <li><a href="#" id="footer-btn-privacy">Kebijakan Privasi</a></li>
+            <li><a href="#" id="footer-btn-refund">Refund &amp; Kebijakan Ganti Rugi</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Hubungi Kami</h4>
+          <ul>
+            <li>WhatsApp: +62 822-1234-5678</li>
+            <li>Email: support@3beradikstore.com</li>
+            <li>Jam Operasional: 24 Jam Non-stop</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-copy">
+        &copy; <span id="footer-year"></span> 3BeradikStore. Seluruh Hak Cipta Dilindungi. Dikembangkan di bawah pengawasan regulasi transaksi digital Indonesia.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       CHATBOT WIDGET
+       ========================================== -->
+  <div id="chat-widget">
+
+    <!-- Chat Window -->
+    <div class="chat-window" id="chat-window">
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <span class="chat-online-dot animate-pulse"></span>
+          <span class="chat-title">CS AI 3BeradikStore</span>
+        </div>
+        <button class="btn-chat-close" id="btn-chat-close" aria-label="Tutup chat">✕</button>
+      </div>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg bot">Halo! Ada yang bisa kami bantu seputar top up 3BeradikStore?</div>
+      </div>
+
+      <form class="chat-input-form" id="chat-form">
+        <input
+          type="text"
+          id="chat-input"
+          class="chat-input"
+          placeholder="Tulis pesan..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-chat-send">Kirim</button>
+      </form>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="chat-btns">
+      <button class="btn-chat-toggle" id="btn-chat-toggle" aria-label="Toggle chat">
+        💬
+        <span class="chat-notif-dot animate-ping" id="chat-notif-dot"></span>
+      </button>
+      <a
+        href="https://wa.me/6282212345678"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-wa"
+        id="btn-wa"
+        aria-label="Hubungi via WhatsApp"
+      >🟢</a>
+    </div>
+
+  </div>
+
+  <!-- ==========================================
+       PAYMENT MODAL
+       ========================================== -->
+  <div class="modal-overlay" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="modal-invoice-id">
+
+    <div class="modal-box">
+
+      <!-- Header -->
+      <div class="modal-header">
+        <div>
+          <p class="modal-header-label">PEMBAYARAN INVOICE</p>
+          <h2 class="modal-invoice-id" id="modal-invoice-id">3B-XXXXXX</h2>
+        </div>
+        <button class="btn-modal-cancel" id="btn-modal-cancel">Batal</button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <span class="waiting-badge animate-pulse">⏳ MENUNGGU PEMBAYARAN...</span>
+        <p>Selesaikan pembayaran Anda menggunakan detail di bawah ini.</p>
+
+        <!-- Simulated QR Code -->
+        <div class="qr-box">
+          <div class="qr-inner">
+            <!-- QR Cells: w=white, b=black -->
+            <div class="qr-cell w"></div><div class="qr-cell w"></div><div class="qr-cell b"></div><div class="qr-cell w"></div>
+            <div class="qr-cell b"></div><div class="qr-cell w"></div><div class="qr-cell w"></div><div class="qr-cell b"></div>
+            <div class="qr-cell w"></div><div class="qr-cell b"></div><div class="qr-cell w"></div><div class="qr-cell w"></div>
+            <div class="qr-cell w"></div><div class="qr-cell b"></div><div class="qr-cell w"></div><div class="qr-cell b"></div>
+            <div class="qr-label-box">QRIS</div>
+          </div>
+        </div>
+
+        <!-- Bill Details -->
+        <div class="bill-summary">
+          <div class="bill-row">
+            <span>Total Tagihan</span>
+            <span class="bill-total" id="modal-total">Rp 0</span>
+          </div>
+          <div class="bill-row">
+            <span>Game &amp; Item</span>
+            <span class="bill-detail" id="modal-game-item">-</span>
+          </div>
+          <div class="bill-row">
+            <span>Target Akun ID</span>
+            <span class="bill-detail" id="modal-uid" style="font-family:monospace;">-</span>
+          </div>
+          <div class="bill-row">
+            <span>Metode Pembayaran</span>
+            <span class="bill-detail" id="modal-payment">-</span>
+          </div>
+        </div>
+
+        <!-- Simulate Payment Button -->
+        <button type="button" class="btn-simulate" id="btn-simulate">
+          💳 SIMULASIKAN PEMBAYARAN SUKSES
+        </button>
+        <p class="modal-tos">
+          Tombol di atas ditujukan untuk mensimulasikan callback sukses instan dari Payment Gateway (Duitku/Midtrans) ke sistem 3BeradikStore &amp; API Provider (Digiflazz) secara instan.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
